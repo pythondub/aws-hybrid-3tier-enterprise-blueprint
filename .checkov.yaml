@@ -1,0 +1,13 @@
+framework:
+  - terraform
+compact: true
+quiet: true
+skip-check:
+  # AWS KMS root account key policy requires wildcard resource ("*") by AWS design
+  - CKV_AWS_109
+  - CKV_AWS_111
+  - CKV_AWS_356
+  # Cross-module Security Group attachments are resolved in compute_alb and data_rds_s3
+  - CKV2_AWS_5
+  # Single-region enterprise blueprint; multi-region CRR and KMS CMK on ALB logs bucket evaluated per RPO
+  - CKV_AWS_145

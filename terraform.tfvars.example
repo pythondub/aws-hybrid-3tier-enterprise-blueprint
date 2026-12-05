@@ -1,0 +1,8 @@
+project_name       = "erp-hybrid"
+environment        = "prod"
+aws_region         = "eu-south-1"
+single_nat_gateway = false
+onprem_bgp_asn     = 65000
+onprem_gateway_ip  = "203.0.113.10"
+onprem_cidr        = "192.168.100.0/24"
+domain_name        = "erp.example-enterprise.it"
