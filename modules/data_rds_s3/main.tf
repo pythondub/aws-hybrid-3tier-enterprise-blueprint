@@ -6,9 +6,6 @@ locals {
 }
 
 # --- S3 Bucket 1: Dedicated Access Logs (ALB & S3 Audit) ---
-# checkov:skip=CKV_AWS_18:This is the dedicated logging destination bucket
-# checkov:skip=CKV_AWS_144:Single-region blueprint; CRR evaluated per RPO/FinOps scope
-# checkov:skip=CKV2_AWS_62:Event notifications not required for passive audit log bucket
 resource "aws_s3_bucket" "access_logs" {
   bucket = "${local.name_prefix}-access-logs-${data.aws_caller_identity.current.account_id}"
 }
@@ -101,8 +98,6 @@ resource "aws_s3_bucket_policy" "access_logs" {
 }
 
 # --- S3 Bucket 2: Enterprise Application Assets (KMS Encrypted) ---
-# checkov:skip=CKV_AWS_144:Single-region blueprint; CRR enabled only if multi-region DR is contracted
-# checkov:skip=CKV2_AWS_62:Event notifications configured per application integration phase
 resource "aws_s3_bucket" "assets" {
   bucket = "${local.name_prefix}-app-assets-${data.aws_caller_identity.current.account_id}"
 }

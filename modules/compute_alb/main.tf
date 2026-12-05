@@ -67,8 +67,6 @@ resource "aws_iam_instance_profile" "app" {
 }
 
 # --- Application Load Balancer (HTTPS-Only, Access Logs, Drop Invalid Headers) ---
-# checkov:skip=CKV2_AWS_28:WAFv2 WebACL is governed centrally via AWS Firewall Manager at Landing Zone level
-# checkov:skip=CKV2_AWS_20:Port 80 HTTP is blocked at Security Group level; HTTPS-only is strictly enforced
 resource "aws_lb" "main" {
   name                       = "${local.name_prefix}-alb"
   internal                   = false

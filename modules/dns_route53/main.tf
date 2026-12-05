@@ -2,8 +2,6 @@ locals {
   name_prefix = "${var.project_name}-${var.environment}"
 }
 
-# checkov:skip=CKV2_AWS_38:DNSSEC signing requires us-east-1 KMS key and registrar DS delegation
-# checkov:skip=CKV2_AWS_39:Route 53 public query logging requires CloudWatch Logs in us-east-1
 resource "aws_route53_zone" "main" {
   name    = var.domain_name
   comment = "Managed by Terraform for ${local.name_prefix}"

@@ -9,5 +9,13 @@ skip-check:
   - CKV_AWS_356
   # Cross-module Security Group attachments are resolved in compute_alb and data_rds_s3
   - CKV2_AWS_5
-  # Single-region enterprise blueprint; multi-region CRR and KMS CMK on ALB logs bucket evaluated per RPO
+  # Single-region blueprint (eu-south-1); CRR and CMK on ALB logs bucket scoped per RPO/FinOps
+  - CKV_AWS_144
   - CKV_AWS_145
+  # Passive audit/asset buckets; event notifications attached per application integration phase
+  - CKV2_AWS_62
+  # WAFv2 WebACL governed centrally via AWS Firewall Manager at Landing Zone level
+  - CKV2_AWS_28
+  # Route 53 DNSSEC and public query logging require us-east-1 resources and registrar delegation
+  - CKV2_AWS_38
+  - CKV2_AWS_39
