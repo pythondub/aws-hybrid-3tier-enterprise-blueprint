@@ -23,26 +23,26 @@ This blueprint resolves those operational constraints using a **Hybrid Re-platfo
 
 ```mermaid
 flowchart TB
-    Users([B2B Customers & Distributors]) -->|HTTPS 443| R53[Amazon Route 53<br/>Alias + HTTPS Health Check]
+    Users([B2B Customers & Distributors]) -->|HTTPS 443| R53["Amazon Route 53<br/>Alias + HTTPS Health Check"]
     R53 --> IGW[Internet Gateway]
 
-    subgraph AWS ["AWS Cloud - eu-south-1 (Milan) | VPC 10.20.0.0/16"]
+    subgraph AWS ["AWS Cloud - eu-south-1 (Milan) - VPC 10.20.0.0/16"]
         subgraph Public ["Public Subnets (AZ-a / AZ-b)"]
-            ALB[Application Load Balancer<br/>TLS 1.3 | Drop Invalid Headers]
-            NAT[NAT Gateways<br/>FinOps Toggle: 1 or 2]
+            ALB["Application Load Balancer<br/>TLS 1.3 - Drop Invalid Headers"]
+            NAT["NAT Gateways<br/>FinOps Toggle: 1 or 2"]
         end
 
         subgraph PrivateApp ["Private App Subnets (AZ-a / AZ-b)"]
-            ASG[EC2 Auto Scaling Group<br/>Amazon Linux 2023 | IMDSv2 | Zero SSH]
-            VPCE[VPC Endpoints<br/>SSM Interface + S3 Gateway]
+            ASG["EC2 Auto Scaling Group<br/>Amazon Linux 2023 - IMDSv2 - Zero SSH"]
+            VPCE["VPC Endpoints<br/>SSM Interface + S3 Gateway"]
         end
 
         subgraph IsolatedDB ["Isolated DB Subnets (AZ-a / AZ-b)"]
-            RDS[(Amazon RDS PostgreSQL 16<br/>Multi-AZ | KMS | Secrets Manager)]
+            RDS[("Amazon RDS PostgreSQL 16<br/>Multi-AZ - KMS - Secrets Manager")]
         end
 
-        S3Assets[(S3 App Assets<br/>KMS CMK + Versioning)]
-        S3Logs[(S3 Access Logs<br/>ALB + S3 Audit)]
+        S3Assets[("S3 App Assets<br/>KMS CMK + Versioning")]
+        S3Logs[("S3 Access Logs<br/>ALB + S3 Audit")]
         KMS[AWS KMS CMK<br/>Annual Key Rotation]
         VGW[Virtual Private Gateway<br/>BGP Route Propagation]
     end
@@ -59,7 +59,7 @@ flowchart TB
     VPCE -.-> S3Assets
     ALB -.->|Audit Logs| S3Logs
     ASG -->|HTTPS 443 via VPN| VGW
-    VGW <==>|IPsec IKEv2 AES-256| CGW
+    VGW <-->|IPsec IKEv2 AES-256| CGW
     CGW --- ERP
     KMS -.->|Encrypts| RDS
     KMS -.->|Encrypts| S3Assets
